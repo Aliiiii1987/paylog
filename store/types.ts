@@ -1,8 +1,18 @@
-/**
- * Base entity types for the app store.
- *
- * The skeleton phase will extend this file with app-specific entity
- * interfaces derived from the development plan's data model.
- */
+export interface Preferences {
+  selectedMonth: string; // Format: "YYYY-MM"
+}
 
-export interface Preferences {}
+export interface Worker {
+  id: string;
+  name: string;
+  createdAt: string;
+}
+
+export interface DailyEntry {
+  id: string;
+  workerId: string;
+  date: string; // DD.MM.YYYY
+  earned: number;
+  taken: number;
+  createdAt: string;
+}
