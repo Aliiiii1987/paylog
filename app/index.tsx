@@ -24,17 +24,17 @@ export default function WorkersListScreen() {
     (id: string, name: string) => {
       if (typeof window !== 'undefined' && typeof window.confirm === 'function') {
         const confirmed = window.confirm(
-          `Delete ${name}? This will remove all their records.`
+          `Удалить ${name}? Все записи будут удалены.`
         );
         if (confirmed) deleteWorker(id);
       } else {
         Alert.alert(
-          'Delete Worker',
-          `Are you sure you want to delete ${name}? This will remove all their records.`,
+          'Удалить работника',
+          `Вы уверены, что хотите удалить ${name}? Все записи будут удалены.`,
           [
-            { text: 'Cancel', style: 'cancel' },
+            { text: 'Отмена', style: 'cancel' },
             {
-              text: 'Delete',
+              text: 'Удалить',
               style: 'destructive',
               onPress: () => deleteWorker(id),
             },
@@ -83,7 +83,7 @@ export default function WorkersListScreen() {
             letterSpacing: -0.3,
           }}
         >
-          WorkPay Tracker
+          Учёт зарплат
         </Text>
         <MonthPicker
           value={selectedMonth}
@@ -106,8 +106,8 @@ export default function WorkersListScreen() {
         ListEmptyComponent={
           <EmptyState
             icon="people-outline"
-            title="No Workers Yet"
-            subtitle="Tap the + button to add your first worker and start tracking payments."
+            title="Работников пока нет"
+            subtitle="Нажмите кнопку + чтобы добавить первого работника и начать учёт."
           />
         }
       />

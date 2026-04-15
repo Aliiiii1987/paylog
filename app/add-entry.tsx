@@ -19,15 +19,30 @@ import { getTodayFormatted } from '@/utils/format';
 export default function AddEntryScreen() {
   const router = useRouter();
   const insets = useSafeAreaInsets();
-  const { workerId } = useLocalSearchParams<{ workerId: string }>();
+  const { workerId, entryId } = useLocalSearchParams<{
+    workerId: string;
+    entryId?: string;
+  }>();
+
   const addEntry = useAppStore((s) => s.addEntry);
+  const updateEntry = useAppStore((s) => s.updateEntry);
   const workers = useAppStore((s) => s.workers);
+  const entries = useAppStore((s) => s.entries);
 
   const worker = workers.find((w) => w.id === workerId);
+  const existingEntry = entryId
+    ? entries.find((e) => e.id === entryId)
+    : null;
 
-  const [date, setDate] = useState(getTodayFormatted());
-  const [earned, setEarned] = useState('');
-  const [taken, setTaken] = useState('');
+  const isEditMode = !!existingEntry;
+
+  const [date, setDate] = useState(existingEntry?.date ?? getTodayFormatted());
+  const [earned, setEarned] = useState(
+    existingEntry ? String(existingEntry.earned || '') : ''
+  );
+  const [taken, setTaken] = useState(
+    existingEntry ? String(existingEntry.taken || '') : ''
+  );
   const [error, setError] = useState('');
 
   const handleSave = () => {
@@ -35,19 +50,23 @@ export default function AddEntryScreen() {
     const takenNum = parseFloat(taken) || 0;
 
     if (earnedNum === 0 && takenNum === 0) {
-      setError('Please enter at least one amount');
+      setError('Введите хотя бы одну сумму');
       return;
     }
     if (earnedNum < 0 || takenNum < 0) {
-      setError('Amounts cannot be negative');
+      setError('Суммы не могут быть отрицательными');
       return;
     }
     if (!workerId) {
-      setError('Worker not found');
+      setError('Работник не найден');
       return;
     }
 
-    addEntry(workerId, date, earnedNum, takenNum);
+    if (isEditMode && entryId) {
+      updateEntry(entryId, date, earnedNum, takenNum);
+    } else {
+      addEntry(workerId, date, earnedNum, takenNum);
+    }
     router.back();
   };
 
@@ -56,7 +75,6 @@ export default function AddEntryScreen() {
     text: string,
     setter: (val: string) => void
   ) => {
-    // Allow only digits and a single dot
     const cleaned = text.replace(/[^0-9.]/g, '');
     const parts = cleaned.split('.');
     const validated =
@@ -85,7 +103,7 @@ export default function AddEntryScreen() {
             color: Colors.text,
           }}
         >
-          Worker not found
+          Работник не найден
         </Text>
         <Pressable
           onPress={() => router.back()}
@@ -103,7 +121,7 @@ export default function AddEntryScreen() {
               color: Colors.white,
             }}
           >
-            Go Back
+            Назад
           </Text>
         </Pressable>
       </View>
@@ -151,7 +169,7 @@ export default function AddEntryScreen() {
               flex: 1,
             }}
           >
-            Add Daily Record
+            {isEditMode ? 'Редактировать запись' : 'Добавить запись'}
           </Text>
         </View>
 
@@ -179,6 +197,28 @@ export default function AddEntryScreen() {
           >
             {worker.name}
           </Text>
+          {isEditMode && existingEntry ? (
+            <View
+              style={{
+                marginLeft: 'auto',
+                backgroundColor: `${Colors.primary}20`,
+                paddingHorizontal: 8,
+                paddingVertical: 2,
+                borderRadius: 4,
+                borderCurve: 'continuous',
+              }}
+            >
+              <Text
+                style={{
+                  fontFamily: Fonts.bold,
+                  fontSize: 11,
+                  color: Colors.primary,
+                }}
+              >
+                №{existingEntry.entryNumber || '—'}
+              </Text>
+            </View>
+          ) : null}
         </View>
 
         {/* Date picker */}
@@ -190,7 +230,7 @@ export default function AddEntryScreen() {
               color: Colors.text,
             }}
           >
-            Date:
+            Дата:
           </Text>
           <DateInput value={date} onChange={setDate} />
         </View>
@@ -204,7 +244,7 @@ export default function AddEntryScreen() {
               color: Colors.text,
             }}
           >
-            Earned Amount (₹)
+            Заработано (TMT)
           </Text>
           <View
             style={{
@@ -221,12 +261,12 @@ export default function AddEntryScreen() {
             <Text
               style={{
                 fontFamily: Fonts.medium,
-                fontSize: 16,
+                fontSize: 13,
                 color: Colors.textMuted,
-                marginRight: 4,
+                marginRight: 6,
               }}
             >
-              ₹
+              TMT
             </Text>
             <TextInput
               value={earned}
@@ -254,7 +294,7 @@ export default function AddEntryScreen() {
               color: Colors.text,
             }}
           >
-            Taken Amount (₹)
+            Взято (TMT)
           </Text>
           <View
             style={{
@@ -271,12 +311,12 @@ export default function AddEntryScreen() {
             <Text
               style={{
                 fontFamily: Fonts.medium,
-                fontSize: 16,
+                fontSize: 13,
                 color: Colors.textMuted,
-                marginRight: 4,
+                marginRight: 6,
               }}
             >
-              ₹
+              TMT
             </Text>
             <TextInput
               value={taken}
@@ -331,7 +371,7 @@ export default function AddEntryScreen() {
                 color: Colors.white,
               }}
             >
-              Cancel
+              Отмена
             </Text>
           </Pressable>
           <Pressable
@@ -352,7 +392,7 @@ export default function AddEntryScreen() {
                 color: Colors.white,
               }}
             >
-              Save
+              Сохранить
             </Text>
           </Pressable>
         </View>

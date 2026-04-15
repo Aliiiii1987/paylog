@@ -36,6 +36,7 @@ interface AppState {
 
   // Entries
   addEntry: (workerId: string, date: string, earned: number, taken: number) => DailyEntry;
+  updateEntry: (entryId: string, date: string, earned: number, taken: number) => void;
   deleteEntry: (id: string) => void;
 
   // Computed
@@ -82,12 +83,21 @@ export const useAppStore = create<AppStore>()(
         })),
 
       addEntry: (workerId: string, date: string, earned: number, taken: number) => {
+        const state = get();
+        // Compute next entry number for this worker
+        const workerEntries = state.entries.filter((e) => e.workerId === workerId);
+        const maxNumber = workerEntries.reduce(
+          (max, e) => Math.max(max, e.entryNumber || 0),
+          0
+        );
+
         const entry: DailyEntry = {
           id: generateId(),
           workerId,
           date,
           earned,
           taken,
+          entryNumber: maxNumber + 1,
           createdAt: new Date().toISOString(),
         };
         set((state) => ({
@@ -95,6 +105,13 @@ export const useAppStore = create<AppStore>()(
         }));
         return entry;
       },
+
+      updateEntry: (entryId: string, date: string, earned: number, taken: number) =>
+        set((state) => ({
+          entries: state.entries.map((e) =>
+            e.id === entryId ? { ...e, date, earned, taken } : e
+          ),
+        })),
 
       deleteEntry: (id: string) =>
         set((state) => ({

@@ -25,11 +25,11 @@ export default function AddWorkerScreen() {
   const handleSave = () => {
     const trimmed = name.trim();
     if (!trimmed) {
-      setError('Please enter a worker name');
+      setError('Введите имя работника');
       return;
     }
     if (trimmed.length < 2) {
-      setError('Name must be at least 2 characters');
+      setError('Имя должно содержать минимум 2 символа');
       return;
     }
     addWorker(trimmed);
@@ -77,7 +77,7 @@ export default function AddWorkerScreen() {
               flex: 1,
             }}
           >
-            Add Worker
+            Добавить работника
           </Text>
         </View>
 
@@ -90,7 +90,7 @@ export default function AddWorkerScreen() {
               color: Colors.text,
             }}
           >
-            Worker Name:
+            Имя работника:
           </Text>
           <TextInput
             value={name}
@@ -98,7 +98,7 @@ export default function AddWorkerScreen() {
               setName(text);
               if (error) setError('');
             }}
-            placeholder="e.g. Rajesh Kumar"
+            placeholder="напр. Мурат Аманов"
             placeholderTextColor={Colors.textMuted}
             autoFocus
             returnKeyType="done"
@@ -151,7 +151,7 @@ export default function AddWorkerScreen() {
                 color: Colors.white,
               }}
             >
-              Cancel
+              Отмена
             </Text>
           </Pressable>
           <Pressable
@@ -173,7 +173,7 @@ export default function AddWorkerScreen() {
                 color: Colors.white,
               }}
             >
-              Save
+              Сохранить
             </Text>
           </Pressable>
         </View>

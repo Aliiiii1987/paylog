@@ -1,19 +1,19 @@
-// Format a number as currency with ₹ symbol
+// Format a number as currency with TMT suffix
 export function formatCurrency(amount: number): string {
-  if (amount === 0) return '₹0';
-  // Format with Indian numbering (commas)
-  return '₹' + amount.toLocaleString('en-IN');
+  if (amount === 0) return '0 TMT';
+  return amount.toLocaleString('ru-RU') + ' TMT';
 }
 
-// Convert DD.MM.YYYY to a human-readable date
+// Russian month names (genitive case for dates)
+const MONTHS_RU_SHORT = [
+  'янв', 'фев', 'мар', 'апр', 'май', 'июн',
+  'июл', 'авг', 'сен', 'окт', 'ноя', 'дек',
+];
+
+// Convert DD.MM.YYYY to a human-readable Russian date
 export function formatDisplayDate(dateStr: string): string {
   const [dd, mm, yyyy] = dateStr.split('.').map(Number);
-  const date = new Date(yyyy, mm - 1, dd);
-  return date.toLocaleDateString('en-US', {
-    month: 'short',
-    day: 'numeric',
-    year: 'numeric',
-  });
+  return `${dd} ${MONTHS_RU_SHORT[mm - 1]} ${yyyy}`;
 }
 
 // Get today's date as DD.MM.YYYY

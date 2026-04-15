@@ -6,8 +6,8 @@ import { Colors } from '@/constants/Colors';
 import { formatDisplayDate, dateToFormatted } from '@/utils/format';
 
 const MONTHS_SHORT = [
-  'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
-  'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec',
+  'Янв', 'Фев', 'Мар', 'Апр', 'Май', 'Июн',
+  'Июл', 'Авг', 'Сен', 'Окт', 'Ноя', 'Дек',
 ];
 
 interface DateInputProps {
@@ -154,14 +154,14 @@ export function DateInput({ value, onChange }: DateInputProps) {
               </Pressable>
             </View>
 
-            {/* Day headers */}
+            {/* Day headers — Russian (Пн Вт Ср Чт Пт Сб Вс), but calendar starts Sunday */}
             <View
               style={{
                 flexDirection: 'row',
                 marginBottom: 8,
               }}
             >
-              {['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'].map((d) => (
+              {['Вс', 'Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб'].map((d) => (
                 <View key={d} style={{ flex: 1, alignItems: 'center' }}>
                   <Text
                     style={{

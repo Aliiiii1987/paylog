@@ -3,9 +3,9 @@ import { Fonts } from '@/constants/Typography';
 import { Colors } from '@/constants/Colors';
 import { formatCurrency } from '@/utils/format';
 
-const SHORT_MONTHS = [
-  'January', 'February', 'March', 'April', 'May', 'June',
-  'July', 'August', 'September', 'October', 'November', 'December',
+const MONTHS_RU = [
+  'Январь', 'Февраль', 'Март', 'Апрель', 'Май', 'Июнь',
+  'Июль', 'Август', 'Сентябрь', 'Октябрь', 'Ноябрь', 'Декабрь',
 ];
 
 interface SummaryCardProps {
@@ -25,7 +25,7 @@ export function SummaryCard({
 }: SummaryCardProps) {
   const [, monthStr] = month.split('-');
   const monthIndex = parseInt(monthStr, 10) - 1;
-  const monthLabel = `${SHORT_MONTHS[monthIndex]} Summary`;
+  const monthLabel = `${MONTHS_RU[monthIndex]} — Итог`;
 
   const isPositive = balance > 0;
   const isNegative = balance < 0;
@@ -47,10 +47,10 @@ export function SummaryCard({
 
   const firstName = workerName.split(' ')[0];
   const statusLabel = isPositive
-    ? `You owe ${firstName}`
+    ? `Вы должны ${firstName}`
     : isNegative
-    ? `${firstName} owes you`
-    : 'Settled';
+    ? `${firstName} должен вам`
+    : 'Расчёт завершён';
 
   return (
     <View
@@ -84,7 +84,7 @@ export function SummaryCard({
             color: Colors.textSecondary,
           }}
         >
-          Total Earned: {formatCurrency(totalEarned)}
+          Всего заработано: {formatCurrency(totalEarned)}
         </Text>
         <Text
           selectable
@@ -94,7 +94,7 @@ export function SummaryCard({
             color: Colors.textSecondary,
           }}
         >
-          Total Taken: {formatCurrency(totalTaken)}
+          Всего взято: {formatCurrency(totalTaken)}
         </Text>
       </View>
 
@@ -118,7 +118,7 @@ export function SummaryCard({
             color: balanceColor,
           }}
         >
-          Balance:
+          Баланс:
         </Text>
         <View style={{ alignItems: 'flex-end', gap: 2 }}>
           <Text

@@ -34,10 +34,10 @@ export function WorkerCard({
 
   const firstName = name.split(' ')[0];
   const statusLabel = isPositive
-    ? `You owe ${firstName}`
+    ? `Вы должны ${firstName}`
     : isNegative
-    ? `${firstName} owes you`
-    : 'Settled';
+    ? `${firstName} должен вам`
+    : 'Расчёт завершён';
 
   const statusBg = isPositive
     ? Colors.successLight
@@ -86,7 +86,7 @@ export function WorkerCard({
               color: Colors.textSecondary,
             }}
           >
-            Total Earned: {formatCurrency(totalEarned)}
+            Заработано: {formatCurrency(totalEarned)}
           </Text>
           <Text
             style={{
@@ -95,7 +95,7 @@ export function WorkerCard({
               color: Colors.textSecondary,
             }}
           >
-            Total Taken: {formatCurrency(totalTaken)}
+            Взято: {formatCurrency(totalTaken)}
           </Text>
         </View>
 

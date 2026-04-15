@@ -14,5 +14,6 @@ export interface DailyEntry {
   date: string; // DD.MM.YYYY
   earned: number;
   taken: number;
+  entryNumber: number; // Unique sequential number per worker
   createdAt: string;
 }

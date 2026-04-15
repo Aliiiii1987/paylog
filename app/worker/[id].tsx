@@ -47,16 +47,27 @@ export default function WorkerDetailScreen() {
     [deleteEntry]
   );
 
+  const handleEditEntry = useCallback(
+    (entryId: string) => {
+      if (worker) {
+        router.push(`/add-entry?workerId=${worker.id}&entryId=${entryId}`);
+      }
+    },
+    [worker, router]
+  );
+
   const renderEntry = useCallback(
     ({ item }: { item: DailyEntry }) => (
       <EntryCard
+        entryNumber={item.entryNumber || 0}
         date={item.date}
         earned={item.earned}
         taken={item.taken}
         onDelete={() => handleDeleteEntry(item.id)}
+        onEdit={() => handleEditEntry(item.id)}
       />
     ),
-    [handleDeleteEntry]
+    [handleDeleteEntry, handleEditEntry]
   );
 
   if (!worker || !summary) {
@@ -78,7 +89,7 @@ export default function WorkerDetailScreen() {
             color: Colors.text,
           }}
         >
-          Worker not found
+          Работник не найден
         </Text>
         <Pressable
           onPress={() => router.back()}
@@ -96,7 +107,7 @@ export default function WorkerDetailScreen() {
               color: Colors.white,
             }}
           >
-            Go Back
+            Назад
           </Text>
         </Pressable>
       </View>
@@ -184,8 +195,8 @@ export default function WorkerDetailScreen() {
         ListEmptyComponent={
           <EmptyState
             icon="document-text-outline"
-            title="No Records This Month"
-            subtitle="Tap the + button to add a daily record for this worker."
+            title="Нет записей за этот месяц"
+            subtitle="Нажмите кнопку + чтобы добавить дневную запись для этого работника."
           />
         }
       />
