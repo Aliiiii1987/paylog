@@ -1,7 +1,103 @@
 {
   "version": 1,
-  "generatedAt": 1776275867871,
+  "generatedAt": 1776281070342,
   "entries": {
+    "FAB@components/fab.tsx:11": {
+      "element": {
+        "file": "components/fab.tsx",
+        "line": 11
+      },
+      "styles": [
+        {
+          "origin": "dynamic",
+          "resolvable": false
+        }
+      ]
+    },
+    "WorkersListScreen@app/index.tsx:66": {
+      "element": {
+        "file": "app/index.tsx",
+        "line": 66
+      },
+      "styles": [
+        {
+          "origin": "inline",
+          "file": "app/index.tsx",
+          "properties": {
+            "flex": {
+              "line": 66,
+              "col": 25,
+              "endCol": 26,
+              "raw": "1"
+            }
+          }
+        }
+      ]
+    },
+    "WorkersListScreen@app/index.tsx:68": {
+      "element": {
+        "file": "app/index.tsx",
+        "line": 68
+      },
+      "styles": [
+        {
+          "origin": "inline",
+          "file": "app/index.tsx",
+          "properties": {
+            "paddingBottom": {
+              "line": 72,
+              "col": 25,
+              "endCol": 27,
+              "raw": "20"
+            },
+            "paddingHorizontal": {
+              "line": 73,
+              "col": 29,
+              "endCol": 31,
+              "raw": "20"
+            },
+            "gap": {
+              "line": 74,
+              "col": 15,
+              "endCol": 17,
+              "raw": "16"
+            },
+            "alignItems": {
+              "line": 75,
+              "col": 22,
+              "endCol": 30,
+              "raw": "'center'"
+            }
+          }
+        }
+      ]
+    },
+    "WorkersListScreen@app/index.tsx:78": {
+      "element": {
+        "file": "app/index.tsx",
+        "line": 78
+      },
+      "styles": [
+        {
+          "origin": "inline",
+          "file": "app/index.tsx",
+          "properties": {
+            "fontSize": {
+              "line": 81,
+              "col": 22,
+              "endCol": 24,
+              "raw": "24"
+            },
+            "letterSpacing": {
+              "line": 83,
+              "col": 27,
+              "endCol": 31,
+              "raw": "-0.3"
+            }
+          }
+        }
+      ]
+    },
     "AddWorkerScreen@app/add-worker.tsx:40": {
       "element": {
         "file": "app/add-worker.tsx",
@@ -345,90 +441,6 @@
               "col": 26,
               "endCol": 28,
               "raw": "15"
-            }
-          }
-        }
-      ]
-    },
-    "WorkersListScreen@app/index.tsx:66": {
-      "element": {
-        "file": "app/index.tsx",
-        "line": 66
-      },
-      "styles": [
-        {
-          "origin": "inline",
-          "file": "app/index.tsx",
-          "properties": {
-            "flex": {
-              "line": 66,
-              "col": 25,
-              "endCol": 26,
-              "raw": "1"
-            }
-          }
-        }
-      ]
-    },
-    "WorkersListScreen@app/index.tsx:68": {
-      "element": {
-        "file": "app/index.tsx",
-        "line": 68
-      },
-      "styles": [
-        {
-          "origin": "inline",
-          "file": "app/index.tsx",
-          "properties": {
-            "paddingBottom": {
-              "line": 72,
-              "col": 25,
-              "endCol": 27,
-              "raw": "20"
-            },
-            "paddingHorizontal": {
-              "line": 73,
-              "col": 29,
-              "endCol": 31,
-              "raw": "20"
-            },
-            "gap": {
-              "line": 74,
-              "col": 15,
-              "endCol": 17,
-              "raw": "16"
-            },
-            "alignItems": {
-              "line": 75,
-              "col": 22,
-              "endCol": 30,
-              "raw": "'center'"
-            }
-          }
-        }
-      ]
-    },
-    "WorkersListScreen@app/index.tsx:78": {
-      "element": {
-        "file": "app/index.tsx",
-        "line": 78
-      },
-      "styles": [
-        {
-          "origin": "inline",
-          "file": "app/index.tsx",
-          "properties": {
-            "fontSize": {
-              "line": 81,
-              "col": 22,
-              "endCol": 24,
-              "raw": "24"
-            },
-            "letterSpacing": {
-              "line": 83,
-              "col": 27,
-              "endCol": 31,
-              "raw": "-0.3"
             }
           }
         }
@@ -1583,18 +1595,6 @@
               "raw": "15"
             }
           }
-        }
-      ]
-    },
-    "FAB@components/fab.tsx:11": {
-      "element": {
-        "file": "components/fab.tsx",
-        "line": 11
-      },
-      "styles": [
-        {
-          "origin": "dynamic",
-          "resolvable": false
         }
       ]
     },
