@@ -16,7 +16,8 @@
         "foregroundImage": "./assets/images/adaptive-icon.png",
         "backgroundColor": "#ffffff"
       },
-      "edgeToEdgeEnabled": true
+      "edgeToEdgeEnabled": true,
+      "package": "com.aliiiii.paylog"
     },
     "web": {
       "bundler": "metro",
@@ -38,6 +39,13 @@
     "experiments": {
       "typedRoutes": true,
       "baseUrl": "/3b2f3d25-cf65-4442-bcde-77ce3e0ae78a/dev-preview/"
+    },
+    "owner": "aliiiii87",
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "018775bb-25b9-4ff7-b3ea-2e603aa0fbac"
+      }
     }
   }
 }
